@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glute Academy - Valoración Biomecánica Profesional</title>
+    <!-- Tailwind CSS para Estilos Rápidos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para Iconografía -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-deep: #0f172a;
+            --accent-pink: #ff0080;
+            --accent-purple: #7928ca;
+            --accent-blue: #2575fc;
+        }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: var(--bg-deep);
+            color: white;
+            scroll-behavior: smooth;
+        }
+
+        /* Efecto de Cristal para Paneles */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 32px;
+        }
+
+        /* Estilo de Tarjetas Neumórficas */
+        .neu-card {
+            background: #1e293b;
+            box-shadow: inset 2px 2px 5px rgba(255, 255, 255, 0.05), 
+                        inset -2px -2px 5px rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .neu-card:hover {
+            border-color: var(--accent-pink);
+            transform: translateY(-3px);
+            background: #243147;
+        }
+
+        /* Botón Principal Gradiente */
+        .btn-main {
+            background: linear-gradient(135deg, var(--accent-purple) 0%, var(--accent-blue) 100%);
+            box-shadow: 0 10px 20px rgba(121, 40, 202, 0.3);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-main:hover {
+            transform: scale(1.02);
+            filter: brightness(1.1);
+        }
+
+        /* Animación de Pasos */
+        .step-container {
+            display: none;
+            animation: slideUp 0.6s ease-out forwards;
+        }
+
+        .step-container.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Barra de Progreso Dinámica */
+        .progress-active {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-purple));
+            transition: width 0.5s ease;
+        }
+
+        /* Tarjeta de Identidad Biomecánica */
+        .biomech-card {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #ff0080, #7928ca);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Barra de Navegación -->
+    <nav class="fixed w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+            <div class="text-2xl font-black tracking-tighter italic uppercase">GLUTE<span class="text-pink-500">ACADEMY</span></div>
+            <button onclick="scrollToQuiz()" class="text-[10px] font-bold tracking-widest text-white border border-pink-500/50 px-4 py-2 rounded-full hover:bg-pink-500/20 transition cursor-pointer uppercase">Valoración Gratuita</button>
+        </div>
+    </nav>
+
+    <!-- Sección Hero -->
+    <header class="pt-40 pb-20 px-4 relative flex flex-col items-center justify-center min-h-[80vh]">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-purple-600/10 blur-[120px] -z-10 rounded-full"></div>
+        <div class="max-w-5xl mx-auto text-center">
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight uppercase italic text-white">
+                Analiza tu <br><span class="gradient-text">Potencial Glúteo.</span>
+            </h1>
+            <p class="text-slate-400 text-lg md:text-xl mb-12 max-w-2xl mx-auto">
+                No pierdas más tiempo entrenando sin una estrategia clara. Identifica tu perfil biomecánico y obtén tu hoja de ruta detallada.
+            </p>
+            <button onclick="scrollToQuiz()" class="btn-main px-10 py-5 rounded-2xl font-black text-xl flex items-center gap-3 mx-auto text-white">
+                INICIAR VALORACIÓN <i class="fas fa-stethoscope"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Sección del Cuestionario -->
+    <section id="quiz-section" class="py-20 px-4 bg-slate-950/50">
+        <div class="max-w-xl mx-auto">
+            
+            <!-- Paso 0: Nombre -->
+            <div id="step-0" class="step-container active">
+                <div class="glass-panel p-10 text-center">
+                    <h2 class="text-3xl font-bold mb-6 italic text-white text-white">¿Cómo te llamas?</h2>
+                    <input type="text" id="intro-name" placeholder="Tu nombre..." class="neu-card w-full bg-transparent px-6 py-5 mb-8 focus:outline-none focus:border-pink-500 text-white text-lg text-center">
+                    <button onclick="startQuiz()" class="w-full py-5 btn-main rounded-2xl font-bold uppercase tracking-widest text-white">Siguiente Paso</button>
+                </div>
+            </div>
+
+            <!-- Paso 1: Situación -->
+            <div id="step-1" class="step-container text-white">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-bold text-pink-500 uppercase tracking-widest">Situación</span>
+                    <span class="text-xs text-slate-500">1 / 7</span>
+                </div>
+                <div class="h-1.5 bg-white/5 w-full mb-10 rounded-full overflow-hidden">
+                    <div class="progress-active" style="width: 14%;"></div>
+                </div>
+                <h3 class="text-2xl font-bold mb-8 text-center italic">¿Cuál es tu punto de partida?</h3>
+                <div class="grid gap-4">
+                    <div onclick="saveAndNext('goal', 'zero', 2)" class="neu-card p-6 cursor-pointer border-l-4 border-blue-500">
+                        <p class="font-bold">Empezar desde Cero</p>
+                    </div>
+                    <div onclick="saveAndNext('goal', 'no_results', 2)" class="neu-card p-6 cursor-pointer border-l-4 border-yellow-500">
+                        <p class="font-bold">Entreno sin ver cambios</p>
+                    </div>
+                    <div onclick="saveAndNext('goal', 'stuck', 2)" class="neu-card p-6 cursor-pointer border-l-4 border-purple-500">
+                        <p class="font-bold">Me siento estancada</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paso 2: Morfología -->
+            <div id="step-2" class="step-container">
+                <h3 class="text-2xl font-bold mb-8 text-center italic text-white text-white">Morfología Base</h3>
+                <div class="grid gap-4">
+                    <div onclick="saveAndNext('shape', 'V', 3)" class="neu-card p-4 cursor-pointer flex gap-4 text-white">
+                        <div class="w-20 h-20 bg-slate-800 rounded-xl flex items-center justify-center font-black text-pink-500 border border-white/5">V</div>
+                        <div class="flex-1 py-1">
+                            <p class="font-bold text-pink-500 uppercase">Triángulo Invertido</p>
+                            <p class="text-[10px] text-slate-400">Espalda ancha / Glúteo plano lateralmente.</p>
+                        </div>
+                    </div>
+                    <div onclick="saveAndNext('shape', 'H', 3)" class="neu-card p-4 cursor-pointer flex gap-4 text-white text-white">
+                        <div class="w-20 h-20 bg-slate-800 rounded-xl flex items-center justify-center font-black text-purple-500 border border-white/5">H</div>
+                        <div class="flex-1 py-1">
+                            <p class="font-bold text-purple-500 uppercase">Cuadrado</p>
+                            <p class="text-[10px] text-slate-400">Cintura y cadera alineadas.</p>
+                        </div>
+                    </div>
+                    <div onclick="saveAndNext('shape', 'Corazon', 3)" class="neu-card p-4 cursor-pointer flex gap-4 text-white text-white">
+                        <div class="w-20 h-20 bg-slate-800 rounded-xl flex items-center justify-center font-black text-blue-500 border border-white/5">🍑</div>
+                        <div class="flex-1 py-1">
+                            <p class="font-bold text-blue-500 uppercase">Corazón / Caído</p>
+                            <p class="text-[10px] text-slate-400">Volumen en la base / Falta de firmeza.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paso 3: Hip Dips -->
+            <div id="step-3" class="step-container">
+                <h3 class="text-2xl font-bold mb-8 text-center italic text-white text-white">¿Te preocupan los Hip Dips?</h3>
+                <div class="grid gap-4">
+                    <div onclick="saveAndNext('hipdips', 'yes', 4)" class="neu-card p-6 cursor-pointer border-l-4 border-pink-500 text-white">
+                        <p class="font-bold">Sí, quiero rellenar laterales</p>
+                    </div>
+                    <div onclick="saveAndNext('hipdips', 'no', 4)" class="neu-card p-6 cursor-pointer border-l-4 border-slate-500 text-white">
+                        <p class="font-bold">No es prioridad ahora</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paso 4: Meta -->
+            <div id="step-4" class="step-container">
+                <h3 class="text-2xl font-bold mb-8 text-center italic text-white text-white">Meta Estética Principal</h3>
+                <div class="grid gap-4">
+                    <div onclick="saveAndNext('aesthetic_goal', 'round', 5)" class="neu-card p-6 cursor-pointer text-white">
+                        <p class="font-bold">Redondear</p>
+                    </div>
+                    <div onclick="saveAndNext('aesthetic_goal', 'lift', 5)" class="neu-card p-6 cursor-pointer text-white">
+                        <p class="font-bold">Levantar (Push-Up)</p>
+                    </div>
+                    <div onclick="saveAndNext('aesthetic_goal', 'profile', 5)" class="neu-card p-6 cursor-pointer text-white">
+                        <p class="font-bold">Mejorar Perfil</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paso 5: Equipo -->
+            <div id="step-5" class="step-container">
+                <h3 class="text-2xl font-bold mb-8 text-center italic text-white text-white">¿Dónde vas a entrenar?</h3>
+                <div class="grid gap-4 text-white">
+                    <div onclick="saveAndNext('location', 'gym', 6)" class="neu-card p-6 cursor-pointer text-white">
+                        <p class="font-bold">En el Gimnasio</p>
+                    </div>
+                    <div onclick="saveAndNext('location', 'home', 6)" class="neu-card p-6 cursor-pointer text-white text-white">
+                        <p class="font-bold">En Casa</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paso 6: Molestias -->
+            <div id="step-6" class="step-container">
+                <h3 class="text-2xl font-bold mb-8 text-center italic text-white text-white">¿Sientes dolores recurrentes?</h3>
+                <div class="grid gap-4 text-white text-white">
+                    <div onclick="saveAndNext('pain', 'back', 7)" class="neu-card p-6 cursor-pointer text-white">
+                        <p class="font-bold">Dolor Lumbar / Espalda</p>
+                    </div>
+                    <div onclick="saveAndNext('pain', 'none', 7)" class="neu-card p-6 cursor-pointer text-white">
+                        <p class="font-bold text-white">Sin Molestias</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pantalla de Carga -->
+            <div id="step-7" class="step-container text-center">
+                <div class="glass-panel p-16">
+                    <div class="w-20 h-20 border-4 border-t-pink-500 border-white/10 rounded-full animate-spin mx-auto mb-8"></div>
+                    <p class="text-xl font-bold italic animate-pulse text-pink-500 uppercase text-white">Procesando Valoración...</p>
+                </div>
+            </div>
+
+            <!-- Resultado General -->
+            <div id="step-result" class="step-container">
+                <div class="biomech-card rounded-[32px] p-8">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <p class="text-[9px] font-bold tracking-[0.2em] text-pink-500 uppercase text-white">Status: Analizado | Glute Academy</p>
+                            <h3 class="text-2xl font-black italic text-white text-white">VALORACIÓN GENERAL</h3>
+                        </div>
+                        <i class="fas fa-file-medical text-white/20 text-3xl"></i>
+                    </div>
+
+                    <div id="diagnosis-content" class="space-y-6">
+                        <!-- Inyectado por JavaScript -->
+                    </div>
+
+                    <div class="mt-8 p-4 bg-pink-500/10 border border-pink-500/30 rounded-2xl text-center text-white text-white">
+                        <p class="text-[11px] font-bold text-pink-400 mb-4 uppercase">Para obtener tu Diagnóstico Detallado y Hoja de Ruta del Reto 21 Días:</p>
+                        <button onclick="nextStep('lead')" class="btn-main w-full py-4 rounded-xl font-black uppercase text-xs tracking-widest text-white">
+                            SOLICITAR ANÁLISIS DETALLADO <i class="fas fa-lock-open ml-2 text-white"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Captura de Email y WhatsApp -->
+            <div id="step-lead" class="step-container">
+                <div class="glass-panel p-10 text-center">
+                    <h2 class="text-3xl font-black mb-4 italic uppercase text-white">¡Conecta con la Coach!</h2>
+                    <p class="text-slate-400 mb-8 text-white">Confirma tu email para registrar tu resultado y presiona el botón para recibir tu plan por WhatsApp.</p>
+                    <form onsubmit="redirectToWhatsApp(event)" class="space-y-4">
+                        <input type="email" id="user-email" required placeholder="tu@email.com" class="neu-card w-full bg-transparent px-6 py-5 focus:outline-none border-white/10 text-white text-lg">
+                        <button type="submit" class="w-full py-5 btn-main rounded-2xl font-black text-xl flex items-center justify-center gap-3 text-white">
+                            RECIBIR MI HOJA DE RUTA <i class="fab fa-whatsapp"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 text-center text-slate-600 text-xs border-t border-white/5 uppercase tracking-widest text-white text-white">
+        <p>&copy; 2026 GLUTE ACADEMY ELITE. MÉTODO BIOMECÁNICO COMPROBADO.</p>
+    </footer>
+
+    <script>
+        let answers = {};
+        let userName = "";
+        let resultID = 0;
+
+        function scrollToQuiz() {
+            document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function nextStep(s) {
+            document.querySelectorAll('.step-container').forEach(e => e.classList.remove('active'));
+            const el = document.getElementById('step-' + s);
+            if(el) el.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startQuiz() {
+            userName = document.getElementById('intro-name').value.trim() || "Atleta";
+            nextStep(1);
+        }
+
+        function saveAndNext(key, val, next) {
+            answers[key] = val;
+            if(next === 7) {
+                runAnalysis();
+            } else {
+                nextStep(next);
+            }
+        }
+
+        function runAnalysis() {
+            nextStep(7);
+            setTimeout(() => {
+                const content = document.getElementById('diagnosis-content');
+                
+                // Cálculo Matemático del Resultado (1 de 18)
+                const histIdx = answers.goal === 'zero' ? 0 : (answers.goal === 'no_results' ? 1 : 2);
+                const metaIdx = answers.aesthetic_goal === 'round' ? 0 : (answers.aesthetic_goal === 'lift' ? 1 : 2);
+                const locIdx = answers.location === 'gym' ? 0 : 1;
+                
+                resultID = (histIdx * 6) + (metaIdx * 2) + locIdx + 1;
+
+                const diagnoses = {
+                    1: "Falta de conexión neuromuscular. Requiere volumen esférico controlado.",
+                    2: "Falta de estímulo base. Requiere activación lateral con bandas.",
+                    3: "Necesidad de desarrollo en el shelf superior para elevación.",
+                    4: "Glúteos inactivos. Requiere elevación mediante tensión metabólica.",
+                    5: "Pérdida de proyección central. Iniciación en sobrecarga progresiva.",
+                    6: "Perfil plano. Requiere ejercicios multiarticulares de alta densidad.",
+                    7: "Inhibición lateral severa. Técnicas de pre-agotamiento recomendadas.",
+                    8: "Estancamiento medio. Superseries de abducción para forzar volumen.",
+                    9: "Falta de soporte superior. Corrección biomecánica para elevar.",
+                    10: "Inhibición por desuso. Pausas isométricas para despertar elevación.",
+                    11: "Meseta de carga. Re-programación en planos de proyección.",
+                    12: "Falta de redondez por frecuencia. Volumen acumulado para perfil.",
+                    13: "Adaptación muscular. Variación radical de vectores laterales.",
+                    14: "Déficit de glúteo medio. Resistencia negativa para Hip Dips.",
+                    15: "Glúteo mayor saturado. Especialización avanzada en shelf.",
+                    16: "Falta de torque. Trabajo unilateral masivo para elevación.",
+                    17: "Estancamiento de fuerza. Rangos de hipertrofia profunda 6-8 reps.",
+                    18: "Límite adaptativo. Protocolos de agotamiento al fallo para curvatura."
+                };
+
+                content.innerHTML = `
+                    <div class="p-5 bg-white/5 border border-white/10 rounded-2xl">
+                        <h4 class="text-pink-500 font-bold text-xs uppercase mb-2">Resultado General #${resultID}</h4>
+                        <p class="text-slate-300 text-[13px] leading-relaxed italic">"${diagnoses[resultID]}"</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 text-center">
+                        <div class="p-3 bg-white/5 rounded-xl border border-white/5">
+                            <p class="text-[8px] text-slate-500 uppercase mb-1">Morfología</p>
+                            <p class="text-[10px] font-bold text-blue-400">${answers.shape}</p>
+                        </div>
+                        <div class="p-3 bg-white/5 rounded-xl border border-white/5">
+                            <p class="text-[8px] text-slate-500 uppercase mb-1">Molestias</p>
+                            <p class="text-[10px] font-bold text-purple-400">${answers.pain === 'back' ? 'Sí' : 'No'}</p>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <div class="flex justify-between text-[8px] font-bold mb-1 text-slate-500 uppercase">
+                            <span>Eficiencia Muscular Actual</span>
+                            <span class="text-pink-500">Analizando...</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-1 rounded-full overflow-hidden">
+                            <div class="progress-active w-[35%]"></div>
+                        </div>
+                    </div>
+                `;
+                nextStep('result');
+            }, 3000);
+        }
+
+        function redirectToWhatsApp(e) {
+            e.preventDefault();
+            const email = document.getElementById('user-email').value;
+            const phone = "573157806664"; 
+            
+            const message = `Hola Coach! Soy ${userName}. Mi valoración general fue RESULTADO #${resultID}. Mi perfil es ${answers.shape}, entreno en ${answers.location} y mi objetivo es ${answers.aesthetic_goal}. Email: ${email}. ¡Quiero mi diagnóstico detallado y el Reto 21 Días!`;
+            
+            window.location.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+        }
+    </script>
+</body>
+</html>
